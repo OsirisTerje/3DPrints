@@ -1,6 +1,6 @@
 # 3DPrints catalog
 
-88 models.
+90 models.
 
 
 ## ballastspreaders
@@ -75,7 +75,9 @@
 
 | Name | Size W × D × H (mm) | Thumbnail |
 |---|---|---|
+| Board2565 | 95.6 × 35.5 × 11.0 | <img src="DMJK/Board2565.png" width="128"> |
 | ControllerBoard | 182.2 × 90.6 × 16.0 | <img src="DMJK/ControllerBoard.png" width="128"> |
+| Sidespor | 103.9 × 150.9 × 11.0 | <img src="DMJK/Sidespor.png" width="128"> |
 | svb_bracket_small | 84.8 × 24.9 × 10.0 | <img src="DMJK/svb_bracket_small.png" width="128"> |
 | svb_power_bracket | 81.7 × 24.9 × 20.0 | <img src="DMJK/svb_power_bracket.png" width="128"> |
 | VallekilenSCB | 103.9 × 150.9 × 11.0 | <img src="DMJK/VallekilenSCB.png" width="128"> |

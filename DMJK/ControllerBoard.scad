@@ -13,6 +13,7 @@
 //   +-------------------------------------------------------------------+
 //  (0,0)          USB end of the Arduino boards at the bottom
 use <../boards.scad>
+use <../stands.scad>
 
 $fn = 48;
 
@@ -20,8 +21,10 @@ plate_t  = 4;      // plate thickness
 margin   = 5;      // plate edge to board edge
 gap      = 10;     // between boards
 stand_d  = 8;
-hole     = 4;      // stand hole, sized for heat-set inserts
-fillet_r = 2;      // rounded foot where a stand meets the plate
+hole_comp  = 0.4;  // printed holes come out this much small (4 mm printed as 3.6)
+hole       = 4 + hole_comp;  // stand hole for heat-set inserts
+hole_depth = 5;    // from the stand top; the insert needs 4, the solid stand below is stronger
+fillet_r   = 4;    // rounded foot where a stand meets the plate
 frame    = 5;      // plate left around a cut-out, measured from the stand edges
 
 uno      = arduino_uno();
@@ -33,7 +36,7 @@ power_holes = [for (c = [1, 25], r = [1, 9]) board_raster_xy(power, c, r)];
 shield   = arduino_proto_shield();
 shield_h = 12;
 support_d    = 4;  // solid stand opposite the shield's single hole at the USB end
-support_edge = 10; // support center to the shield's long edge
+support_edge = 20; // support center to the shield's long edge
 
 plate_w = margin + board_width(uno) + gap + board_width(power) + gap + board_width(shield) + margin;
 plate_l = margin + max(board_length(uno), board_length(power), board_length(shield)) + margin;
@@ -44,13 +47,13 @@ power_pos  = [shield_pos[0] + board_width(shield) + gap, margin];
 
 ear_w      = 16;  // top tabs: both corners and the middle
 ear_l      = 12;
-ear_hole   = 4;
+ear_hole   = 4 + hole_comp;
 ear_x      = [0, (plate_w - ear_w) / 2, plate_w - ear_w];  // left edge of each top tab
 side_ear_r = 10;  // round ears on the left and right edges
 side_ear_y = 0.3 * plate_l;
 // Screw holes in the gaps between the boards, reachable from above. y keeps an 8 mm screw head
 // clear of the stand feet: the right hole sits higher, above the power board's bottom-left stand.
-gap_holes  = [[shield_pos[0] - gap / 2, 8], [power_pos[0] - gap / 2, 15]];
+gap_holes  = [[shield_pos[0] - gap / 2, 8], [power_pos[0] - gap / 2, 18]];
 
 // All boards turned 90 degrees: board x (length) runs along plate y, x = 0 edge (USB) at the bottom.
 function placed(pos, b, v) = pos + [board_width(b) - v[1], v[0]];
@@ -61,23 +64,10 @@ shield_stands = [for (v = board_holes(shield)) placed(shield_pos, shield, v)];
 // shield hole 0 is the single one at the USB end, 2.54 from the far long edge
 support       = placed(shield_pos, shield, [board_holes(shield)[0][0], support_edge]);
 
-// Stand with a concave rounded foot; hole = 0 for a solid stand.
-module standoff(d, h, hole) {
-    difference() {
-        union() {
-            cylinder(d = d, h = h);
-            rotate_extrude() translate([d / 2, 0]) difference() {
-                square(fillet_r);
-                translate([fillet_r, fillet_r]) circle(r = fillet_r);
-            }
-        }
-        if (hole > 0) cylinder(d = hole, h = h + 1);
-    }
+module stands(points, h) {
+    for (q = points) translate([q[0], q[1], plate_t]) standoff(stand_d, h, hole, hole_depth, fillet_r);
 }
 
-module stands(points, h) {
-    for (q = points) translate([q[0], q[1], plate_t]) standoff(stand_d, h, hole);
-}
 
 // Cut-out inside the bounding box of a group of stands, keeping `frame` of plate around each stand.
 // inset_x = 0 lets a narrow board's cut-out reach out to its stand centers across x; the y inset
@@ -111,10 +101,12 @@ module plate() {
 echo(plate = [plate_w, plate_l]);
 
 plate();
-stands(uno_stands, uno_h);
-stands(power_stands, power_h);
-stands(shield_stands, shield_h);
-translate([support[0], support[1], plate_t]) standoff(support_d, shield_h, 0);
+clip_to_plate(plate_w, plate_l) {
+    stands(uno_stands, uno_h);
+    stands(power_stands, power_h);
+    stands(shield_stands, shield_h);
+    translate([support[0], support[1], plate_t]) standoff(support_d, shield_h, 0, 0, fillet_r);
+}
 
 // Boards shown see-through in preview (F5) only
 %translate([uno_pos[0] + board_width(uno), uno_pos[1], plate_t + uno_h]) rotate(90) board(uno);
