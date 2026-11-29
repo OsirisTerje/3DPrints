@@ -98,17 +98,20 @@ module plate() {
     }
 }
 
-echo(plate = [plate_w, plate_l]);
+// ControllerBoardCover.scad includes this file for its sizes and sets cover_mode, so the plate is not drawn there.
+if (is_undef(cover_mode)) {
+    echo(plate = [plate_w, plate_l]);
 
-plate();
-clip_to_plate(plate_w, plate_l) {
-    stands(uno_stands, uno_h);
-    stands(power_stands, power_h);
-    stands(shield_stands, shield_h);
-    translate([support[0], support[1], plate_t]) standoff(support_d, shield_h, 0, 0, fillet_r);
+    plate();
+    clip_to_plate(plate_w, plate_l) {
+        stands(uno_stands, uno_h);
+        stands(power_stands, power_h);
+        stands(shield_stands, shield_h);
+        translate([support[0], support[1], plate_t]) standoff(support_d, shield_h, 0, 0, fillet_r);
+    }
+
+    // Boards shown see-through in preview (F5) only
+    %translate([uno_pos[0] + board_width(uno), uno_pos[1], plate_t + uno_h]) rotate(90) board(uno);
+    %translate([power_pos[0] + board_width(power), power_pos[1], plate_t + power_h]) rotate(90) board(power);
+    %translate([shield_pos[0] + board_width(shield), shield_pos[1], plate_t + shield_h]) rotate(90) board(shield);
 }
-
-// Boards shown see-through in preview (F5) only
-%translate([uno_pos[0] + board_width(uno), uno_pos[1], plate_t + uno_h]) rotate(90) board(uno);
-%translate([power_pos[0] + board_width(power), power_pos[1], plate_t + power_h]) rotate(90) board(power);
-%translate([shield_pos[0] + board_width(shield), shield_pos[1], plate_t + shield_h]) rotate(90) board(shield);
