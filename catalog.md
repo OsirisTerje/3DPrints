@@ -1,6 +1,6 @@
 # 3DPrints catalog
 
-92 models.
+93 models.
 
 
 ## ballastspreaders
@@ -79,6 +79,7 @@
 | ControllerBoard | 182.2 × 90.6 × 16.0 | <img src="DMJK/ControllerBoard.png" width="128"> |
 | ControllerBoardCoverRoof | 170.2 × 86.6 × 16.0 | <img src="DMJK/ControllerBoardCoverRoof.png" width="128"> |
 | ControllerBoardCoverWalls | 190.2 × 106.6 × 40.0 | <img src="DMJK/ControllerBoardCoverWalls.png" width="128"> |
+| HavnaMotors | 156.3 × 140.9 × 11.0 | <img src="DMJK/HavnaMotors.png" width="128"> |
 | Sidespor | 103.9 × 150.9 × 11.0 | <img src="DMJK/Sidespor.png" width="128"> |
 | svb_bracket_small | 84.8 × 24.9 × 10.0 | <img src="DMJK/svb_bracket_small.png" width="128"> |
 | svb_power_bracket | 81.7 × 24.9 × 20.0 | <img src="DMJK/svb_power_bracket.png" width="128"> |

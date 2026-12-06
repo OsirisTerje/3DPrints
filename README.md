@@ -12,12 +12,15 @@ OpenSCAD designs for 3D-printed mounting brackets, plus older STL-only designs.
 | SVB bracket, small       | `DMJK/svb_bracket_small.scad` | 64 mm wide PCB, 1.1 mm thick                 |
 | VallekilenSCB            | `DMJK/VallekilenSCB.scad`     | Larger board piece, L9110, 40/60 power board |
 | Sidespor                 | `DMJK/Sidespor.scad`          | As VallekilenSCB, two L9110s, 7 screw holes  |
+| HavnaMotors              | `DMJK/HavnaMotors.scad`       | As Sidespor, four L9110s in a 2 x 2 block    |
 | Board2565                | `DMJK/Board2565.scad`         | 25/65 board, flat, ears on the short ends    |
 | ControllerBoard          | `DMJK/ControllerBoard.scad`   | Arduino Uno, proto shield, 25/65 power board |
 
 Each `.scad` has its exported `.stl` next to it.
 
 The board plates share their stands (rounded foot, blind insert hole) from `stands.scad`.
+
+The SCB plates (VallekilenSCB, Sidespor, HavnaMotors) share their layout from `DMJK/scb_lib.scad`. Each part file includes it and sets only the values that differ from its defaults.
 
 The SVB parts are U-brackets with a slot in each upright for the PCB edge. The shared geometry is in `bracket_lib.scad`; each part file only sets its dimensions. The power supply bracket is test-printed and fits. The small bracket is being test-printed; its slots taper (`slot_flare`) because narrow slots print as a wedge.
 

@@ -1,6 +1,6 @@
-// Sidespor: VallekilenSCB with two L9110 motor boards, stacked left of the power board.
+// Sidespor: two L9110 motor boards, stacked left of the power board.
 // Stands as ControllerBoard: heat-set inserts for M2.5, rounded feet.
-include <VallekilenSCB.scad>
+include <scb_lib.scad>
 
 motor_boards = 2;
 hole_comp  = 0.4;             // 4 mm printed as 3.6

@@ -2,6 +2,12 @@
 // Part files load this with: use <boards.scad>
 // A board is a function, because use<> imports functions and modules but not variables.
 //
+// Two kinds of boards:
+// - Standard boards with their own mounting holes (Arduino Uno, proto shield, 40/60, L9110): stands go
+//   on the measured hole centers, which need not be on any raster.
+// - Raster boards (veroboards: 25/65, Larger board): no mounting holes; 2.5 mm holes are drilled in
+//   raster holes, so stand spacing is always a multiple of 2.54. Place stands with board_raster_xy().
+//
 // Board data: [length (x), width (y), thickness, hole diameter, [hole centers [x, y]],
 //              optional raster [pitch, columns (along x), rows (along y), first center [x, y]]]
 // Origin is the board corner at the end with the wider hole margin; x runs along the long edge.
